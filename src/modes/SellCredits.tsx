@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, BadgeCheck, Leaf, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Leaf, ShieldCheck, Sparkles, FileText } from 'lucide-react';
 import marketplaces from '../data/marketplaces.json';
 import { MarketplaceTable } from '../components/MarketplaceTable';
 import { KnowledgeFeed } from '../components/KnowledgeFeed';
@@ -10,6 +10,8 @@ import { getLandTypes } from '../utils/ipccFormula';
 import { getContext, updateContext } from '../utils/contextEngine';
 import { useWallet } from '../context/WalletContext';
 import { useUI } from '../context/UIContext';
+import { ContractModal } from '../components/ContractModal';
+import { DummyDataTable } from '../components/DummyDataTable';
 import { loadDrafts, loadLatestDraft, saveDraft, type TradeDraft } from '../utils/tradeDrafts';
 
 const journeySteps = [
@@ -25,16 +27,18 @@ export function SellCredits() {
   const [step, setStep] = useState(1);
   const [published, setPublished] = useState<string>('');
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [contractOpen, setContractOpen] = useState(false);
+  const [showDataTable, setShowDataTable] = useState(false);
   const [drafts, setDrafts] = useState<TradeDraft<Record<string, unknown>>[]>([]);
   const [form, setForm] = useState({
     projectType: 'forest_restoration',
     landType: 'tropical_moist_forest',
-    creditsAvailable: 850,
-    vintage: '2024',
-    region: 'India',
+    creditsAvailable: 0,
+    vintage: '',
+    region: '',
     documentationReady: 'partial',
     registryTarget: 'Verra VCS',
-    coBenefits: 'Biodiversity and community livelihoods',
+    coBenefits: '',
   });
 
   const landTypes = useMemo(() => getLandTypes(), []);
@@ -173,8 +177,8 @@ export function SellCredits() {
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <TradeJourneyCard
           mode="sell"
-          title="Prepare a market-ready listing"
-          subtitle="This flow mirrors a seller workflow: define the project, confirm documentation, choose a route, then save a transaction-ready listing brief."
+          title="List your project"
+          subtitle="Define your carbon project and we'll match you with the right buyers and markets."
           tone="amber"
           step={step}
           setStep={setStep}
@@ -301,10 +305,10 @@ export function SellCredits() {
               <li>Co-benefit: {form.coBenefits}</li>
             </ul>
             <button
-              onClick={() => setReviewOpen(true)}
+              onClick={() => setContractOpen(true)}
               className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-500 px-4 py-3 text-sm font-semibold text-[#071009]"
             >
-              Checkout / Review <ArrowRight className="h-4 w-4" />
+              View Contract <FileText className="h-4 w-4" />
             </button>
           </div>
           </div>
@@ -327,8 +331,8 @@ export function SellCredits() {
           savedDrafts={drafts}
           onSaveDraft={saveCurrentDraft}
           onRestoreDraft={restoreDraft}
-          onReview={() => setReviewOpen(true)}
-          reviewLabel="Publish review"
+          onReview={() => setContractOpen(true)}
+          reviewLabel="View Contract"
           note="The review step protects against shipping an incomplete listing. It shows the project brief before it is finalized."
         />
       </div>
@@ -336,16 +340,33 @@ export function SellCredits() {
       <div className="rounded-[2rem] border border-white/5 bg-[#132019] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="text-sm uppercase tracking-[0.2em] text-slate-400">Market intelligence</div>
-            <div className="mt-1 text-2xl font-semibold text-white">Find the best selling venue for your project</div>
+            <div className="text-sm uppercase tracking-[0.2em] text-slate-400">Market Intelligence</div>
+            <div className="mt-1 text-2xl font-semibold text-white">Similar projects in market</div>
           </div>
-          <div className="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300">
-            Listing saved locally
+          <button
+            onClick={() => setShowDataTable(!showDataTable)}
+            className="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300 hover:bg-white/10 transition-colors"
+          >
+            {showDataTable ? 'Hide' : 'Show'} Similar Projects
+          </button>
+        </div>
+        {showDataTable && (
+          <div className="mt-4">
+            <DummyDataTable 
+              type="sell" 
+              onSelect={(item) => {
+                setForm(prev => ({
+                  ...prev,
+                  creditsAvailable: item.credits,
+                  vintage: item.vintage,
+                  region: item.region,
+                  registryTarget: item.standard
+                }));
+                setShowDataTable(false);
+              }}
+            />
           </div>
-        </div>
-        <div className="mt-4">
-          <MarketplaceTable intent="sell" walletAddress={walletAddress || ''} creditsVolume={form.creditsAvailable} />
-        </div>
+        )}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
@@ -373,46 +394,20 @@ export function SellCredits() {
 
       <AIChat walletAddress={walletAddress || ''} initialContext="Ask about verification routes, buyer appetite, and how to position a project for sale." />
 
-      {reviewOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4">
-          <div className="w-full max-w-2xl rounded-[2rem] border border-amber-500/20 bg-[#132019] p-6 shadow-2xl">
-            <div className="text-sm uppercase tracking-[0.2em] text-slate-400">Publish review</div>
-            <h3 className="mt-2 font-display text-3xl text-white">Confirm seller listing</h3>
-            <div className="mt-4 grid gap-3 md:grid-cols-2">
-              {[
-                ['Route', recommended],
-                ['Credits', `${form.creditsAvailable}`],
-                ['Vintage', form.vintage],
-                ['Registry', form.registryTarget],
-                ['Region', form.region],
-                ['Readiness', form.documentationReady],
-              ].map(([k, v]) => (
-                <div key={k} className="rounded-2xl border border-white/5 bg-[#0f1a13] p-3">
-                  <div className="text-xs uppercase tracking-[0.2em] text-slate-500">{k}</div>
-                  <div className="mt-1 text-sm font-semibold text-white">{v}</div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button
-                onClick={() => setReviewOpen(false)}
-                className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white"
-              >
-                Back
-              </button>
-              <button
-                onClick={() => {
-                  saveCurrentDraft();
-                  publishListing();
-                  setReviewOpen(false);
-                }}
-                className="rounded-2xl bg-amber-500 px-4 py-3 text-sm font-semibold text-[#071009]"
-              >
-                Confirm listing
-              </button>
-            </div>
-          </div>
-        </div>
+      {contractOpen && (
+        <ContractModal
+          isOpen={contractOpen}
+          onClose={() => setContractOpen(false)}
+          type="sell"
+          contractData={{
+            ticket: published || `LIST-${Date.now().toString(36).toUpperCase()}`,
+            volume: form.creditsAvailable,
+            price: selectedMarket?.pricePerTonne || 0,
+            region: form.region,
+            standard: form.registryTarget,
+            delivery: form.documentationReady
+          }}
+        />
       )}
     </div>
   );

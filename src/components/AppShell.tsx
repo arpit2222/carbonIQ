@@ -13,6 +13,7 @@ const tabs = [
   { to: '/sell', label: '💰 Sell Credits' },
   { to: '/calculate', label: '🧮 Calculate' },
   { to: '/contribute', label: '🧠 Contribute' },
+  { to: '/research', label: '📚 Research' },
 ];
 
 export function AppShell() {
@@ -27,7 +28,9 @@ export function AppShell() {
         ? 'Seller route'
         : location.pathname === '/contribute'
           ? 'Research contribution'
-          : 'Carbon modeling';
+          : location.pathname === '/research'
+            ? 'Research hub'
+            : 'Carbon modeling';
 
   return (
     <div className="min-h-screen bg-[#0f1a13] text-slate-100">

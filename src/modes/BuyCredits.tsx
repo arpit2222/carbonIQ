@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Coins, Filter, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, Coins, Filter, ShieldCheck, Sparkles, FileText } from 'lucide-react';
 import marketplaces from '../data/marketplaces.json';
 import { PriceChart } from '../components/PriceChart';
 import { MarketplaceTable } from '../components/MarketplaceTable';
@@ -10,6 +10,8 @@ import { getContext, updateContext } from '../utils/contextEngine';
 import { useWallet } from '../context/WalletContext';
 import { useUI } from '../context/UIContext';
 import { DealSummaryDrawer } from '../components/DealSummaryDrawer';
+import { ContractModal } from '../components/ContractModal';
+import { DummyDataTable } from '../components/DummyDataTable';
 import { loadDrafts, loadLatestDraft, saveDraft, type TradeDraft } from '../utils/tradeDrafts';
 
 const journeySteps = [
@@ -31,11 +33,13 @@ export function BuyCredits() {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState<string>('');
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [contractOpen, setContractOpen] = useState(false);
+  const [showDataTable, setShowDataTable] = useState(false);
   const [drafts, setDrafts] = useState<TradeDraft<Record<string, unknown>>[]>([]);
   const [form, setForm] = useState({
-    creditsVolume: 120,
-    budgetUsd: 1800,
-    region: 'India',
+    creditsVolume: 0,
+    budgetUsd: 0,
+    region: '',
     useCase: 'voluntary_offset',
     delivery: 'spot',
     standard: 'Any',
@@ -182,8 +186,8 @@ export function BuyCredits() {
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <TradeJourneyCard
           mode="buy"
-          title="Build your procurement brief"
-          subtitle="This flow mirrors a real buyer workflow: set volume, compare market route, review expected cost, then submit a request for quote."
+          title="Define your requirements"
+          subtitle="Set your carbon credit needs and we'll match you with the best market route."
           tone="emerald"
           step={step}
           setStep={setStep}
@@ -299,10 +303,10 @@ export function BuyCredits() {
               <li>Use case: {form.useCase}</li>
             </ul>
             <button
-              onClick={() => setReviewOpen(true)}
+              onClick={() => setContractOpen(true)}
               className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-[#071009]"
             >
-              Checkout / Review <ArrowRight className="h-4 w-4" />
+              View Contract <FileText className="h-4 w-4" />
             </button>
           </div>
           </div>
@@ -325,8 +329,8 @@ export function BuyCredits() {
           savedDrafts={drafts}
           onSaveDraft={saveCurrentDraft}
           onRestoreDraft={restoreDraft}
-          onReview={() => setReviewOpen(true)}
-          reviewLabel="Checkout / review"
+          onReview={() => setContractOpen(true)}
+          reviewLabel="View Contract"
           note="The review step lets you inspect the order before creating the RFQ ticket. That makes the workflow feel like a real platform."
         />
       </div>
@@ -334,16 +338,33 @@ export function BuyCredits() {
       <div className="rounded-[2rem] border border-white/5 bg-[#132019] p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="text-sm uppercase tracking-[0.2em] text-slate-400">Marketplace comparison</div>
-            <div className="mt-1 text-2xl font-semibold text-white">Choose the route that matches your volume</div>
+            <div className="text-sm uppercase tracking-[0.2em] text-slate-400">Available Projects</div>
+            <div className="mt-1 text-2xl font-semibold text-white">Browse carbon credit projects</div>
           </div>
-          <div className="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300">
-            Saved intent updates locally
+          <button
+            onClick={() => setShowDataTable(!showDataTable)}
+            className="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300 hover:bg-white/10 transition-colors"
+          >
+            {showDataTable ? 'Hide' : 'Show'} Projects
+          </button>
+        </div>
+        {showDataTable && (
+          <div className="mt-4">
+            <DummyDataTable 
+              type="buy" 
+              onSelect={(item) => {
+                setForm(prev => ({
+                  ...prev,
+                  creditsVolume: item.credits,
+                  budgetUsd: item.credits * item.price,
+                  region: item.region,
+                  standard: item.standard
+                }));
+                setShowDataTable(false);
+              }}
+            />
           </div>
-        </div>
-        <div className="mt-4">
-          <MarketplaceTable intent="buy" walletAddress={walletAddress || ''} creditsVolume={form.creditsVolume} />
-        </div>
+        )}
       </div>
 
       {compactMode ? (
@@ -382,46 +403,20 @@ export function BuyCredits() {
 
       <AIChat walletAddress={walletAddress || ''} initialContext="Ask about buyer-side market routes, verification speed, or market fit." />
 
-      {reviewOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4">
-          <div className="w-full max-w-2xl rounded-[2rem] border border-emerald-500/20 bg-[#132019] p-6 shadow-2xl">
-            <div className="text-sm uppercase tracking-[0.2em] text-slate-400">Checkout review</div>
-            <h3 className="mt-2 font-display text-3xl text-white">Confirm procurement brief</h3>
-            <div className="mt-4 grid gap-3 md:grid-cols-2">
-              {[
-                ['Route', recommended],
-                ['Credits', `${form.creditsVolume}`],
-                ['Estimated cost', `$${estimatedCost.toLocaleString()}`],
-                ['Budget', `$${form.budgetUsd.toLocaleString()}`],
-                ['Region', form.region],
-                ['Use case', form.useCase],
-              ].map(([k, v]) => (
-                <div key={k} className="rounded-2xl border border-white/5 bg-[#0f1a13] p-3">
-                  <div className="text-xs uppercase tracking-[0.2em] text-slate-500">{k}</div>
-                  <div className="mt-1 text-sm font-semibold text-white">{v}</div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button
-                onClick={() => setReviewOpen(false)}
-                className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white"
-              >
-                Back
-              </button>
-              <button
-                onClick={() => {
-                  saveCurrentDraft();
-                  createRFQ();
-                  setReviewOpen(false);
-                }}
-                className="rounded-2xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-[#071009]"
-              >
-                Confirm RFQ
-              </button>
-            </div>
-          </div>
-        </div>
+      {contractOpen && (
+        <ContractModal
+          isOpen={contractOpen}
+          onClose={() => setContractOpen(false)}
+          type="buy"
+          contractData={{
+            ticket: submitted || `RFQ-${Date.now().toString(36).toUpperCase()}`,
+            volume: form.creditsVolume,
+            price: selectedMarket?.pricePerTonne || 0,
+            region: form.region,
+            standard: form.standard,
+            delivery: form.delivery
+          }}
+        />
       )}
     </div>
   );

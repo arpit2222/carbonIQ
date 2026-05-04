@@ -3,11 +3,15 @@ import { Zap } from 'lucide-react';
 import { getContext } from '../utils/contextEngine';
 import { useWallet } from '../context/WalletContext';
 
-export function ResearchScoreBadge() {
+interface ResearchScoreBadgeProps {
+  score?: number;
+}
+
+export function ResearchScoreBadge({ score: propScore }: ResearchScoreBadgeProps = {}) {
   const { walletAddress } = useWallet();
   const [open, setOpen] = useState(false);
 
-  const score = useMemo(() => {
+  const score = propScore ?? useMemo(() => {
     if (!walletAddress) return 0;
     return getContext(walletAddress).researchScore;
   }, [walletAddress]);
