@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Verra VCS",
+    "fullName": "Verified Carbon Standard",
+    "type": "sell",
+    "pricePerTonne": 12.5,
+    "minCredits": 100,
+    "verificationMonths": "8-14",
+    "fee": "0.10 USD/tonne",
+    "bestFor": "Large forest & agriculture projects",
+    "verificationBadge": "Gold",
+    "url": "https://verra.org",
+    "acceptsIndia": true,
+    "tags": ["forest", "agriculture", "REDD+"]
+  },
+  {
+    "name": "Gold Standard",
+    "fullName": "Gold Standard Foundation",
+    "type": "sell",
+    "pricePerTonne": 15.2,
+    "minCredits": 50,
+    "verificationMonths": "10-18",
+    "fee": "0.15 USD/tonne",
+    "bestFor": "Community & renewable energy projects",
+    "verificationBadge": "Gold",
+    "url": "https://goldstandard.org",
+    "acceptsIndia": true,
+    "tags": ["renewable", "community", "SDG"]
+  },
+  {
+    "name": "ACX",
+    "fullName": "AirCarbon Exchange",
+    "type": "buy",
+    "pricePerTonne": 11.8,
+    "minCredits": 1,
+    "verificationMonths": "instant",
+    "fee": "1.5% transaction fee",
+    "bestFor": "Quick spot purchases, small buyers",
+    "verificationBadge": "Silver",
+    "url": "https://aircarbon.co",
+    "acceptsIndia": true,
+    "tags": ["spot", "instant", "small-volume"]
+  },
+  {
+    "name": "CBL Markets",
+    "fullName": "Xpansiv CBL",
+    "type": "buy",
+    "pricePerTonne": 13.1,
+    "minCredits": 500,
+    "verificationMonths": "2-3",
+    "fee": "0.5% transaction fee",
+    "bestFor": "Corporate bulk purchases",
+    "verificationBadge": "Gold",
+    "url": "https://xpansiv.com/cbl",
+    "acceptsIndia": false,
+    "tags": ["bulk", "corporate", "institutional"]
+  },
+  {
+    "name": "Pachama",
+    "fullName": "Pachama Forest Carbon",
+    "type": "both",
+    "pricePerTonne": 16,
+    "minCredits": 10,
+    "verificationMonths": "6-12",
+    "fee": "12% platform fee",
+    "bestFor": "Forest conservation, satellite-verified",
+    "verificationBadge": "Platinum",
+    "url": "https://pachama.com",
+    "acceptsIndia": true,
+    "tags": ["forest", "satellite", "premium"]
+  }
+]

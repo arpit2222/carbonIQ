@@ -251,4 +251,16 @@ It is a research and decision-support tool.
 6. Switch to Contribute and show a knowledge item being scored.
 
 That sequence tells the story quickly and clearly.
+
+## Hackathon Competitive Advantages
+
+**Research Depth**: IPCC-based calculations with full formula trace and source citations
+**AI Innovation**: Community knowledge scoring system that self-improves
+**Web3 Integration**: Wallet-connected identity for future tokenization
+**Complete Journey**: From calculation to evidence review to certificate export
+**Judge-Friendly**: Research narrative designed for hackathon evaluation criteria
+
+## Video Pitch Resources
+
+See [PITCH.md](PITCH.md) for complete video pitch scripts and demo checklist.
 # carbonIQ

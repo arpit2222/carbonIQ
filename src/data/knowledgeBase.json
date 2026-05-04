@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "category": "policy",
+    "region": "India",
+    "summary": "India's Carbon Credit Trading Scheme covers obligated industrial entities across major sectors.",
+    "detail": "The Bureau of Energy Efficiency launched the Carbon Credit Trading Scheme in 2023. It creates a domestic carbon market across sectors such as cement, steel, refinery, pulp & paper, textiles, and others.",
+    "source": "Ministry of Power, India — CCTS Notification 2023",
+    "score": 9.2,
+    "contributorAnon": "seed_data",
+    "timestamp": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": 2,
+    "category": "market",
+    "region": "global",
+    "summary": "The voluntary carbon market is expected to grow significantly through 2030.",
+    "detail": "McKinsey's analysis points to large growth driven by corporate net-zero commitments, Article 6, and tighter Scope 3 expectations.",
+    "source": "McKinsey Global Institute — Voluntary Carbon Markets Report 2023",
+    "score": 9.5,
+    "contributorAnon": "seed_data",
+    "timestamp": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": 3,
+    "category": "technical",
+    "region": "global",
+    "summary": "IPCC Tier 1 biomass growth factor for tropical moist forest is 2.6 with carbon fraction 0.47.",
+    "detail": "IPCC 2006 Guidelines Volume 4 includes default biomass accumulation rates. Credits can be estimated as Area × BGF × CF × 44/12.",
+    "source": "IPCC 2006 Guidelines for National GHG Inventories, Vol 4, Table 4.7",
+    "score": 9.8,
+    "contributorAnon": "seed_data",
+    "timestamp": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": 4,
+    "category": "regional",
+    "region": "India",
+    "summary": "India's forest cover represents large untapped sequestration potential.",
+    "detail": "Forest Survey of India 2023 reports 71.61 million hectares of forest cover. Even a small registered fraction could generate substantial annual credits.",
+    "source": "Forest Survey of India — India State of Forest Report 2023",
+    "score": 9.1,
+    "contributorAnon": "seed_data",
+    "timestamp": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": 5,
+    "category": "policy",
+    "region": "India",
+    "summary": "NABARD can support Indian climate project registration pathways.",
+    "detail": "NABARD's climate finance role can help with technical assistance and project development for farmers and land stewards.",
+    "source": "NABARD — Green Climate Fund Operations 2023",
+    "score": 8.7,
+    "contributorAnon": "seed_data",
+    "timestamp": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": 6,
+    "category": "market",
+    "region": "global",
+    "summary": "Nature-based solutions account for the majority of voluntary credits issued.",
+    "detail": "Forests, soil, wetlands, and related nature-based methodologies dominate issuance volumes in recent market reports.",
+    "source": "Ecosystem Marketplace — State of Voluntary Carbon Markets 2023",
+    "score": 8.9,
+    "contributorAnon": "seed_data",
+    "timestamp": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": 7,
+    "category": "technical",
+    "region": "global",
+    "summary": "Verra verification usually requires validation and verification body review.",
+    "detail": "Typical project costs include methodology selection, validation, monitoring, and verification. Small projects can still face high fixed costs.",
+    "source": "Verra — VCS Program Requirements",
+    "score": 9.0,
+    "contributorAnon": "seed_data",
+    "timestamp": "2024-01-01T00:00:00Z"
+  },
+  {
+    "id": 8,
+    "category": "regional",
+    "region": "India",
+    "summary": "India's Article 6 pathways can support bilateral carbon trade with partner countries.",
+    "detail": "Bilateral cooperation under Article 6 can enable international transfers and premium pathways for some project types.",
+    "source": "MoEFCC — India NDC Update 2023",
+    "score": 9.3,
+    "contributorAnon": "seed_data",
+    "timestamp": "2024-01-01T00:00:00Z"
+  }
+]

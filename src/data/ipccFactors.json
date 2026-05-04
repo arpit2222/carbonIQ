@@ -1,0 +1,38 @@
+{
+  "tropical_moist_forest": {
+    "label": "Tropical Moist Forest",
+    "biomassGrowthFactor": 2.6,
+    "carbonFraction": 0.47,
+    "source": "IPCC 2006 Guidelines Table 4.7"
+  },
+  "tropical_dry_forest": {
+    "label": "Tropical Dry Forest",
+    "biomassGrowthFactor": 1.4,
+    "carbonFraction": 0.47,
+    "source": "IPCC 2006 Guidelines Table 4.7"
+  },
+  "grassland": {
+    "label": "Grassland / Savanna",
+    "biomassGrowthFactor": 0.8,
+    "carbonFraction": 0.45,
+    "source": "IPCC 2006 Guidelines Table 6.4"
+  },
+  "mangrove": {
+    "label": "Mangrove Forest",
+    "biomassGrowthFactor": 3.1,
+    "carbonFraction": 0.49,
+    "source": "IPCC 2006 Guidelines Table 4.7"
+  },
+  "cropland": {
+    "label": "Managed Cropland",
+    "biomassGrowthFactor": 0.4,
+    "carbonFraction": 0.42,
+    "source": "IPCC 2006 Guidelines Table 5.1"
+  },
+  "temperate_forest": {
+    "label": "Temperate Forest",
+    "biomassGrowthFactor": 1.8,
+    "carbonFraction": 0.47,
+    "source": "IPCC 2006 Guidelines Table 4.7"
+  }
+}
